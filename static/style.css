@@ -1,96 +1,119 @@
-/* style.css */
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
-
+/* ========== Global Layout ========== */
 body {
-    font-family: 'Fredoka', sans-serif;
-    background-color: #f9f9fb;
-    color: #333;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #d9f0ff; /* biru langit lembut */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
 }
 
-.container {
-    width: 80%;
-    max-width: 900px;
-    background: #fff;
-    padding: 40px;
-    border-radius: 16px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
-    text-align: center;
+/* ========== Chat Container ========== */
+.chat-container {
+  width: 420px;
+  height: 600px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 100, 180, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-h1 {
-    font-size: 36px;
-    color: #ff66b2;
-    text-shadow: 1px 1px #ffcce0;
-    margin-bottom: 20px;
+/* ========== Header ========== */
+h2 {
+  background: linear-gradient(90deg, #007acc, #00bcd4); /* gradasi biru laut */
+  color: white;
+  padding: 15px;
+  margin: 0;
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 0.5px;
 }
 
-p {
-    font-size: 18px;
-    line-height: 1.6;
-    margin-bottom: 30px;
-    color: #555;
+/* ========== Chat Box Area ========== */
+.chat-box {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background: linear-gradient(to bottom right, #e3f2fd, #b3e5fc);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* Textbox mirip ChatGPT */
-textarea, input[type="text"] {
-    width: 100%;
-    max-width: 800px;
-    padding: 18px 20px;
-    border: 1px solid #ddd;
-    border-radius: 16px;
-    font-size: 16px;
-    outline: none;
-    resize: none;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-    background-color: #fafafa;
-    transition: all 0.2s ease;
-    font-family: 'Fredoka', sans-serif;
+/* ========== Chat Bubble Styles ========== */
+.message {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
-textarea:focus, input[type="text"]:focus {
-    border-color: #ff80ab;
-    box-shadow: 0 0 8px rgba(255, 128, 171, 0.4);
-    background-color: #fff;
+/* Pesan dari user */
+.user-msg {
+  align-self: flex-end;
+  background-color: #bbdefb; /* biru muda */
+  color: #0d47a1;
+  border-top-right-radius: 0;
 }
 
-/* Tombol */
+/* Pesan dari bot */
+.bot-msg {
+  align-self: flex-start;
+  background-color: #e1f5fe; /* biru langit lebih muda */
+  border: 1px solid #b3e5fc;
+  color: #01579b;
+  border-top-left-radius: 0;
+}
+
+/* ========== Input Area ========== */
+.input-area {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: #f0f8ff;
+  border-top: 1px solid #cce7ff;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  background-color: #ffffff;
+  font-size: 14px;
+  color: #01579b;
+  box-shadow: inset 0 0 3px rgba(0, 100, 180, 0.2);
+}
+
 button {
-    background-color: #ffb6c1;
-    border: none;
-    border-radius: 12px;
-    padding: 12px 28px;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    font-family: 'Fredoka', sans-serif;
-    transition: all 0.3s ease;
-    font-size: 16px;
-    margin-top: 20px;
+  background-color: #0288d1;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 50%;
+  margin-left: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
 
 button:hover {
-    background-color: #ff80ab;
-    transform: scale(1.05);
+  background-color: #0277bd;
+  transform: scale(1.1);
 }
 
-/* Responsif */
-@media (max-width: 768px) {
-    .container {
-        width: 90%;
-        padding: 20px;
-    }
+/* ========== Scrollbar Style (Halus) ========== */
+.chat-box::-webkit-scrollbar {
+  width: 6px;
+}
 
-    h1 {
-        font-size: 28px;
-    }
-
-    p {
-        font-size: 16px;
-    }
+.chat-box::-webkit-scrollbar-thumb {
+  background-color: rgba(2, 136, 209, 0.4);
+  border-radius: 3px;
 }
