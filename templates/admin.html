@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Upload SOP</title>
+    <link rel="stylesheet" href="static/stylee.css" />
+  </head>
+  <body></body>
+<div class="upload-card">
+  <div class="left">
+    <img src="/static/hj logo.png" alt="Logo Perusahaan" class="logo">
+  </div>
+    <div class="right">
+      <div class="title">
+        <h1>Upload SOP Baru</h1>
+      </div>
+
+      <form id="uploadForm" method="post" action="/upload_sop" enctype="multipart/form-data">
+        <div class="form-row">
+          <div class="form-col">
+            <label>Judul SOP:</label>
+            <input type="text" name="nama_sop" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <label>Deskripsi:</label>
+            <textarea
+              name="description"
+              rows="3"
+              placeholder="Tulis deskripsi"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <label>Pilih File (PDF):</label>
+            <div class="file-wrap">
+              <label class="custom-file">
+                <span class="btn secondary">Choose</span>
+                <input
+                  type="file"
+                  name="file"
+                  accept="application/pdf"
+                  required
+                  onchange="updateFileName(event)"
+                />
+                <span class="file-name" id="fileName">upload your file here</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="submit">Upload</button>
+          <button
+            class="btn secondary"
+            type="button"
+            onclick="document.getElementById('uploadForm').reset();document.getElementById('fileName').textContent='Belum memilih file'"
+          >
+            Reset
+          </button>
+        </div>
+
+        <p id="result"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function updateFileName(e) {
+      const el = document.getElementById("fileName");
+      const f = e.target.files[0];
+      el.textContent = f ? f.name : "Belum memilih file";
+    }
+    // keep your existing fetch() submit logic here
+  </script>
+</html>
+</body>
